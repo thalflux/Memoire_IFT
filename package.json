@@ -1,0 +1,15 @@
+{
+  "name": "memoire-ift",
+  "version": "1.0.0",
+  "description": "Plateforme d'archivage centralis\u00e9e de l'Institut fran\u00e7ais du Togo",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "pg": "^8.13.0"
+  }
+}

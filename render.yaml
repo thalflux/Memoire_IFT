@@ -1,0 +1,21 @@
+services:
+  - type: web
+    name: memoire-ift
+    runtime: node
+    buildCommand: "npm install"
+    startCommand: node server.js
+    envVars:
+      - key: DATABASE_URL
+        sync: false
+      - key: CLIENT_IP_HEADER
+        value: cf-connecting-ip
+      - key: ADMIN_PASSWORD
+        sync: false
+      - key: GROQ_API_KEY
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: NOTION_TOKEN
+        sync: false
+      - key: NOTION_DATABASE_ID
+        sync: false

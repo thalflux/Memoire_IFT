@@ -1,0 +1,284 @@
+{
+  "archives": [
+    {
+      "id": "IFT-2026-014",
+      "title": "Hackathon IFT — Plateformes pour la culture",
+      "cat": "Numérique",
+      "date": "2026-12-19",
+      "place": "Grande salle, IFT Lomé",
+      "partner": "Les Pros de la Tech",
+      "public": 120,
+      "docs": [
+        "Brief du défi.pdf",
+        "Photos des équipes (48)",
+        "Présentations finalistes.pptx"
+      ],
+      "tags": [
+        "hackathon",
+        "innovation",
+        "jeunesse"
+      ],
+      "desc": "Finale du hackathon : des équipes de jeunes développeurs présentent leurs solutions pour archiver et valoriser les événements et communautés partenaires de l'Institut.",
+      "status": "pub"
+    },
+    {
+      "id": "IFT-2026-009",
+      "title": "Fête de la musique — Scène des quartiers",
+      "cat": "Musique",
+      "date": "2026-06-21",
+      "place": "Jardin de l'Institut",
+      "partner": "Collectif Scènes de Lomé",
+      "public": 1400,
+      "docs": [
+        "Affiche officielle.pdf",
+        "Setlist et captation audio",
+        "Photos (212)"
+      ],
+      "tags": [
+        "concert",
+        "plein air",
+        "fanfares"
+      ],
+      "desc": "Dix groupes issus des quartiers de Lomé se relaient jusqu'à minuit. Première édition avec une scène dédiée aux fanfares scolaires.",
+      "status": "pub"
+    },
+    {
+      "id": "IFT-2025-031",
+      "title": "Nuit des idées — « Vivre ensemble »",
+      "cat": "Débat d'idées",
+      "date": "2025-01-23",
+      "place": "Médiathèque",
+      "partner": "Université de Lomé",
+      "public": 260,
+      "docs": [
+        "Programme annoté.pdf",
+        "Enregistrement des tables rondes",
+        "Revue de presse"
+      ],
+      "tags": [
+        "philosophie",
+        "débat",
+        "université"
+      ],
+      "desc": "Philosophes, artistes et étudiants débattent jusqu'à 2 h du matin. La table ronde sur les langues togolaises a fait salle comble.",
+      "status": "pub"
+    },
+    {
+      "id": "IFT-2025-018",
+      "title": "Semaine de la Francophonie — Dictée géante",
+      "cat": "Francophonie",
+      "date": "2025-03-20",
+      "place": "Cour centrale",
+      "partner": "Réseau des écoles partenaires",
+      "public": 850,
+      "docs": [
+        "Texte de la dictée.pdf",
+        "Palmarès des lauréats",
+        "Photos (96)"
+      ],
+      "tags": [
+        "langue française",
+        "écoles",
+        "concours"
+      ],
+      "desc": "850 élèves et adultes planchent sur le même texte, lu par une écrivaine togolaise. Remise des prix le soir même.",
+      "status": "pub"
+    },
+    {
+      "id": "IFT-2024-042",
+      "title": "Festival de cinéma — Regards d'Afrique",
+      "cat": "Cinéma",
+      "date": "2024-11-14",
+      "place": "Salle de cinéma",
+      "partner": "Association Ciné-Togo",
+      "public": 2100,
+      "docs": [
+        "Catalogue du festival.pdf",
+        "Affiches des films",
+        "Interviews des réalisateurs"
+      ],
+      "tags": [
+        "festival",
+        "projection",
+        "réalisateurs"
+      ],
+      "desc": "Quatre jours, dix-huit films, trois avant-premières. Les rencontres avec les réalisateurs sont archivées en vidéo.",
+      "status": "pub"
+    },
+    {
+      "id": "IFT-2024-027",
+      "title": "Atelier slam — Écrire sa ville",
+      "cat": "Jeunesse",
+      "date": "2024-07-08",
+      "place": "Médiathèque jeunesse",
+      "partner": "Collectif Slam Lomé",
+      "public": 64,
+      "docs": [
+        "Textes des participants.pdf",
+        "Vidéo de la restitution",
+        "Bilan de l'atelier"
+      ],
+      "tags": [
+        "slam",
+        "écriture",
+        "jeunesse",
+        "atelier"
+      ],
+      "desc": "Cinq jours d'écriture avec 32 jeunes de 14 à 20 ans, restitution publique le samedi devant les familles.",
+      "status": "pub"
+    },
+    {
+      "id": "IFT-2024-011",
+      "title": "Exposition photo — Lomé, ville-mémoire",
+      "cat": "Arts visuels",
+      "date": "2024-04-05",
+      "place": "Galerie de l'Institut",
+      "partner": "Studio Kossi",
+      "public": 980,
+      "docs": [
+        "Catalogue d'exposition.pdf",
+        "Tirages numérisés (40)",
+        "Livre d'or scanné"
+      ],
+      "tags": [
+        "photographie",
+        "patrimoine",
+        "exposition"
+      ],
+      "desc": "Quarante photographies d'archives et contemporaines racontent un siècle de la capitale. L'exposition a ensuite tourné dans trois villes.",
+      "status": "pub"
+    },
+    {
+      "id": "IFT-2023-036",
+      "title": "Rencontre littéraire — Écrire entre deux langues",
+      "cat": "Littérature",
+      "date": "2023-10-12",
+      "place": "Médiathèque",
+      "partner": "Éditions Graines de Pensées",
+      "public": 180,
+      "docs": [
+        "Enregistrement audio",
+        "Bibliographie conseillée.pdf",
+        "Photos (34)"
+      ],
+      "tags": [
+        "littérature",
+        "auteurs",
+        "rencontre"
+      ],
+      "desc": "Trois romanciers togolais et béninois échangent sur l'écriture en français nourrie des langues du quotidien.",
+      "status": "pub"
+    },
+    {
+      "id": "IFT-2023-019",
+      "title": "Concert — Afro-jazz sous les étoiles",
+      "cat": "Musique",
+      "date": "2023-06-21",
+      "place": "Jardin de l'Institut",
+      "partner": "Collectif Scènes de Lomé",
+      "public": 1100,
+      "docs": [
+        "Affiche.pdf",
+        "Captation vidéo",
+        "Photos (158)"
+      ],
+      "tags": [
+        "concert",
+        "jazz",
+        "plein air"
+      ],
+      "desc": "Le quartet invité joue avec les élèves de l'école de musique partenaire. Moment fort de la saison.",
+      "status": "pub"
+    },
+    {
+      "id": "IFT-2022-008",
+      "title": "Club lecture jeunesse — Lancement",
+      "cat": "Jeunesse",
+      "date": "2022-09-17",
+      "place": "Médiathèque jeunesse",
+      "partner": "Réseau des écoles partenaires",
+      "public": 90,
+      "docs": [
+        "Charte du club.pdf",
+        "Liste des premiers titres",
+        "Photos (22)"
+      ],
+      "tags": [
+        "lecture",
+        "jeunesse",
+        "club"
+      ],
+      "desc": "Lancement du club qui réunit depuis chaque mois une soixantaine de jeunes lecteurs autour d'un roman.",
+      "status": "pub"
+    },
+    {
+      "id": "IFT-2026-015",
+      "title": "Atelier podcast — Voix de la médiathèque",
+      "cat": "Numérique",
+      "date": "2026-12-06",
+      "place": "Médiathèque",
+      "partner": "Les Pros de la Tech",
+      "public": 28,
+      "docs": [
+        "Fiche atelier.pdf"
+      ],
+      "tags": [
+        "podcast",
+        "jeunesse"
+      ],
+      "desc": "Initiation au podcast pour les jeunes usagers de la médiathèque.",
+      "status": "wait"
+    }
+  ],
+  "partners": [
+    {
+      "name": "Collectif Scènes de Lomé",
+      "domain": "Musique et spectacle vivant",
+      "city": "Lomé",
+      "since": 2016,
+      "color": "#173A6B"
+    },
+    {
+      "name": "Association Ciné-Togo",
+      "domain": "Cinéma et audiovisuel",
+      "city": "Lomé",
+      "since": 2018,
+      "color": "#17171C"
+    },
+    {
+      "name": "Collectif Slam Lomé",
+      "domain": "Slam et écriture jeunesse",
+      "city": "Lomé",
+      "since": 2020,
+      "color": "#006A4E"
+    },
+    {
+      "name": "Réseau des écoles partenaires",
+      "domain": "Éducation et francophonie",
+      "city": "Tout le Togo",
+      "since": 2014,
+      "color": "#7A5C00"
+    },
+    {
+      "name": "Université de Lomé",
+      "domain": "Recherche et débat d'idées",
+      "city": "Lomé",
+      "since": 2012,
+      "color": "#3E4A6B"
+    },
+    {
+      "name": "Studio Kossi",
+      "domain": "Photographie et patrimoine",
+      "city": "Lomé",
+      "since": 2021,
+      "color": "#8A2A3B"
+    },
+    {
+      "name": "Les Pros de la Tech",
+      "domain": "Numérique et innovation",
+      "city": "Lomé",
+      "since": 2025,
+      "color": "#0F4C5C"
+    }
+  ]
+}

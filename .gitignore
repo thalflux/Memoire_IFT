@@ -1,0 +1,11 @@
+.env
+.env.*
+!.env.example
+data/db.json
+data/db.json.tmp
+data/admins.json
+data/backups/
+node_modules/
+
+data/subscribers.json
+README.md
