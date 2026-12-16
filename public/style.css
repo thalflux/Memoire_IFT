@@ -1360,3 +1360,15 @@ main{border-left:1px solid rgba(17,17,20,.08);border-right:1px solid rgba(17,17,
 .fdoc .fico{width:24px;height:24px;font-size:.55rem;border-radius:6px}
 @media(max-width:760px){.frow{grid-template-columns:1fr auto}.frow>span:nth-child(2),.frow>span:nth-child(3),.frow>span:nth-child(4){display:none}}
 .frow.subs{grid-template-columns:minmax(0,2fr) 1fr}
+
+/* V38 brief */
+.conv-badge{font-size:.72rem;font-weight:700;border-radius:999px;padding:.18rem .55rem;vertical-align:middle}
+.conv-badge.ok{background:#ECFDF5;color:#047857}.conv-badge.warn{background:#FFFBEB;color:#B45309}.conv-badge.ko{background:#FEF2F2;color:#B91C1C}
+.conv-form{display:grid;grid-template-columns:1fr 2fr auto auto auto;gap:.7rem;margin-top:1.2rem;align-items:end}
+.conv-form input{border:1px solid #D9DEE7;border-radius:10px;padding:.65rem .8rem;font:inherit}
+.conv-form label{display:flex;flex-direction:column;gap:.3rem;font-size:.78rem;font-weight:700;color:#374151}
+@media(max-width:900px){.conv-form{grid-template-columns:1fr}}
+.consent{display:flex;gap:.6rem;align-items:flex-start;font-size:.82rem;color:#4B5563;line-height:1.45}
+.consent input{margin-top:.2rem}
+
+#conventionsPanel,#bilanPanel,#journalPanel{grid-column:1/-1}

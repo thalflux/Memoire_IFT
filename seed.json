@@ -2,283 +2,332 @@
   "archives": [
     {
       "id": "IFT-2026-014",
-      "title": "Hackathon IFT — Plateformes pour la culture",
-      "cat": "Numérique",
+      "title": "Hackathon IFT — Portail des communautés tech",
+      "cat": "Hackathon",
       "date": "2026-12-19",
-      "place": "Grande salle, IFT Lomé",
+      "place": "Institut français du Togo, Lomé",
       "partner": "Les Pros de la Tech",
       "public": 120,
       "docs": [
-        "Brief du défi.pdf",
-        "Photos des équipes (48)",
-        "Présentations finalistes.pptx"
+        "Compte rendu.pdf",
+        "Photos de l'événement",
+        "Liste de présence (anonymisée)"
       ],
       "tags": [
         "hackathon",
-        "innovation",
-        "jeunesse"
+        "jeunesse",
+        "innovation"
       ],
-      "desc": "Finale du hackathon : des équipes de jeunes développeurs présentent leurs solutions pour archiver et valoriser les événements et communautés partenaires de l'Institut.",
+      "desc": "Finale du hackathon : les équipes présentent le portail de centralisation des communautés tech de Lomé, de leurs événements et des conventions.",
       "status": "pub"
     },
     {
       "id": "IFT-2026-009",
-      "title": "Fête de la musique — Scène des quartiers",
-      "cat": "Musique",
+      "title": "Meetup Python — Automatiser avec Python",
+      "cat": "Meetup",
       "date": "2026-06-21",
-      "place": "Jardin de l'Institut",
-      "partner": "Collectif Scènes de Lomé",
-      "public": 1400,
+      "place": "Institut français du Togo, Lomé",
+      "partner": "Python Lomé",
+      "public": 140,
       "docs": [
-        "Affiche officielle.pdf",
-        "Setlist et captation audio",
-        "Photos (212)"
+        "Compte rendu.pdf",
+        "Photos de l'événement",
+        "Liste de présence (anonymisée)"
       ],
       "tags": [
-        "concert",
-        "plein air",
-        "fanfares"
+        "python",
+        "meetup",
+        "automatisation"
       ],
-      "desc": "Dix groupes issus des quartiers de Lomé se relaient jusqu'à minuit. Première édition avec une scène dédiée aux fanfares scolaires.",
+      "desc": "Meetup mensuel : scripts d'automatisation, retours d'expérience et réseautage entre développeurs Python de Lomé.",
+      "status": "pub"
+    },
+    {
+      "id": "IFT-2026-007",
+      "title": "Atelier JavaScript — Premiers pas avec React",
+      "cat": "Formation",
+      "date": "2026-05-16",
+      "place": "Institut français du Togo, Lomé",
+      "partner": "JavaScript Lomé",
+      "public": 85,
+      "docs": [
+        "Compte rendu.pdf",
+        "Photos de l'événement",
+        "Liste de présence (anonymisée)"
+      ],
+      "tags": [
+        "javascript",
+        "react",
+        "atelier"
+      ],
+      "desc": "Atelier pratique de trois heures : construire une première application React, déployée en fin de séance.",
       "status": "pub"
     },
     {
       "id": "IFT-2025-031",
-      "title": "Nuit des idées — « Vivre ensemble »",
-      "cat": "Débat d'idées",
-      "date": "2025-01-23",
-      "place": "Médiathèque",
-      "partner": "Université de Lomé",
+      "title": "Conférence Data et IA — L'IA au service du Togo",
+      "cat": "Conférence",
+      "date": "2025-11-08",
+      "place": "Institut français du Togo, Lomé",
+      "partner": "Data et IA Togo",
       "public": 260,
       "docs": [
-        "Programme annoté.pdf",
-        "Enregistrement des tables rondes",
-        "Revue de presse"
+        "Compte rendu.pdf",
+        "Photos de l'événement",
+        "Liste de présence (anonymisée)"
       ],
       "tags": [
-        "philosophie",
-        "débat",
-        "université"
+        "data",
+        "ia",
+        "conférence"
       ],
-      "desc": "Philosophes, artistes et étudiants débattent jusqu'à 2 h du matin. La table ronde sur les langues togolaises a fait salle comble.",
+      "desc": "Conférence et table ronde sur les usages de l'intelligence artificielle dans l'éducation et l'administration togolaises.",
+      "status": "pub"
+    },
+    {
+      "id": "IFT-2025-024",
+      "title": "Formation cybersécurité — Hygiène numérique",
+      "cat": "Formation",
+      "date": "2025-09-20",
+      "place": "Institut français du Togo, Lomé",
+      "partner": "Cybersécurité Lomé",
+      "public": 95,
+      "docs": [
+        "Compte rendu.pdf",
+        "Photos de l'événement",
+        "Liste de présence (anonymisée)"
+      ],
+      "tags": [
+        "cybersécurité",
+        "formation",
+        "jeunesse"
+      ],
+      "desc": "Formation d'une journée pour les jeunes : mots de passe, phishing, protection des données personnelles.",
       "status": "pub"
     },
     {
       "id": "IFT-2025-018",
-      "title": "Semaine de la Francophonie — Dictée géante",
-      "cat": "Francophonie",
-      "date": "2025-03-20",
-      "place": "Cour centrale",
-      "partner": "Réseau des écoles partenaires",
-      "public": 850,
+      "title": "Démo Robotique — Robots et capteurs",
+      "cat": "Atelier",
+      "date": "2025-07-12",
+      "place": "Institut français du Togo, Lomé",
+      "partner": "Robotique et IoT Lomé",
+      "public": 70,
       "docs": [
-        "Texte de la dictée.pdf",
-        "Palmarès des lauréats",
-        "Photos (96)"
+        "Compte rendu.pdf",
+        "Photos de l'événement",
+        "Liste de présence (anonymisée)"
       ],
       "tags": [
-        "langue française",
-        "écoles",
-        "concours"
+        "robotique",
+        "iot",
+        "démo"
       ],
-      "desc": "850 élèves et adultes planchent sur le même texte, lu par une écrivaine togolaise. Remise des prix le soir même.",
+      "desc": "Démonstrations de robots et d'objets connectés construits par les membres de la communauté.",
+      "status": "pub"
+    },
+    {
+      "id": "IFT-2025-011",
+      "title": "Women in Tech — Parcours de femmes développeuses",
+      "cat": "Rencontre",
+      "date": "2025-03-08",
+      "place": "Institut français du Togo, Lomé",
+      "partner": "Women in Tech Lomé",
+      "public": 180,
+      "docs": [
+        "Compte rendu.pdf",
+        "Photos de l'événement",
+        "Liste de présence (anonymisée)"
+      ],
+      "tags": [
+        "femmes",
+        "tech",
+        "témoignages"
+      ],
+      "desc": "Témoignages et mentorat : des femmes togolaises racontent leur parcours dans les métiers du numérique.",
       "status": "pub"
     },
     {
       "id": "IFT-2024-042",
-      "title": "Festival de cinéma — Regards d'Afrique",
-      "cat": "Cinéma",
-      "date": "2024-11-14",
-      "place": "Salle de cinéma",
-      "partner": "Association Ciné-Togo",
-      "public": 2100,
+      "title": "Meetup Les Pros de la Tech — Lancement du réseau",
+      "cat": "Meetup",
+      "date": "2024-10-05",
+      "place": "Institut français du Togo, Lomé",
+      "partner": "Les Pros de la Tech",
+      "public": 210,
       "docs": [
-        "Catalogue du festival.pdf",
-        "Affiches des films",
-        "Interviews des réalisateurs"
+        "Compte rendu.pdf",
+        "Photos de l'événement",
+        "Liste de présence (anonymisée)"
       ],
       "tags": [
-        "festival",
-        "projection",
-        "réalisateurs"
+        "meetup",
+        "réseau",
+        "communautés"
       ],
-      "desc": "Quatre jours, dix-huit films, trois avant-premières. Les rencontres avec les réalisateurs sont archivées en vidéo.",
+      "desc": "Rencontre fondatrice du réseau des communautés tech hébergées à l'Institut, charte commune signée.",
       "status": "pub"
     },
     {
       "id": "IFT-2024-027",
-      "title": "Atelier slam — Écrire sa ville",
-      "cat": "Jeunesse",
-      "date": "2024-07-08",
-      "place": "Médiathèque jeunesse",
-      "partner": "Collectif Slam Lomé",
-      "public": 64,
+      "title": "Atelier Python — Analyse de données",
+      "cat": "Formation",
+      "date": "2024-06-15",
+      "place": "Institut français du Togo, Lomé",
+      "partner": "Python Lomé",
+      "public": 60,
       "docs": [
-        "Textes des participants.pdf",
-        "Vidéo de la restitution",
-        "Bilan de l'atelier"
+        "Compte rendu.pdf",
+        "Photos de l'événement",
+        "Liste de présence (anonymisée)"
       ],
       "tags": [
-        "slam",
-        "écriture",
-        "jeunesse",
-        "atelier"
+        "python",
+        "data",
+        "pandas"
       ],
-      "desc": "Cinq jours d'écriture avec 32 jeunes de 14 à 20 ans, restitution publique le samedi devant les familles.",
-      "status": "pub"
-    },
-    {
-      "id": "IFT-2024-011",
-      "title": "Exposition photo — Lomé, ville-mémoire",
-      "cat": "Arts visuels",
-      "date": "2024-04-05",
-      "place": "Galerie de l'Institut",
-      "partner": "Studio Kossi",
-      "public": 980,
-      "docs": [
-        "Catalogue d'exposition.pdf",
-        "Tirages numérisés (40)",
-        "Livre d'or scanné"
-      ],
-      "tags": [
-        "photographie",
-        "patrimoine",
-        "exposition"
-      ],
-      "desc": "Quarante photographies d'archives et contemporaines racontent un siècle de la capitale. L'exposition a ensuite tourné dans trois villes.",
-      "status": "pub"
-    },
-    {
-      "id": "IFT-2023-036",
-      "title": "Rencontre littéraire — Écrire entre deux langues",
-      "cat": "Littérature",
-      "date": "2023-10-12",
-      "place": "Médiathèque",
-      "partner": "Éditions Graines de Pensées",
-      "public": 180,
-      "docs": [
-        "Enregistrement audio",
-        "Bibliographie conseillée.pdf",
-        "Photos (34)"
-      ],
-      "tags": [
-        "littérature",
-        "auteurs",
-        "rencontre"
-      ],
-      "desc": "Trois romanciers togolais et béninois échangent sur l'écriture en français nourrie des langues du quotidien.",
+      "desc": "Atelier pandas et visualisation pour débutants, jeux de données ouverts togolais.",
       "status": "pub"
     },
     {
       "id": "IFT-2023-019",
-      "title": "Concert — Afro-jazz sous les étoiles",
-      "cat": "Musique",
-      "date": "2023-06-21",
-      "place": "Jardin de l'Institut",
-      "partner": "Collectif Scènes de Lomé",
-      "public": 1100,
+      "title": "Conférence JavaScript — Le web moderne",
+      "cat": "Conférence",
+      "date": "2023-11-25",
+      "place": "Institut français du Togo, Lomé",
+      "partner": "JavaScript Lomé",
+      "public": 150,
       "docs": [
-        "Affiche.pdf",
-        "Captation vidéo",
-        "Photos (158)"
+        "Compte rendu.pdf",
+        "Photos de l'événement",
+        "Liste de présence (anonymisée)"
       ],
       "tags": [
-        "concert",
-        "jazz",
-        "plein air"
+        "javascript",
+        "web",
+        "conférence"
       ],
-      "desc": "Le quartet invité joue avec les élèves de l'école de musique partenaire. Moment fort de la saison.",
-      "status": "pub"
-    },
-    {
-      "id": "IFT-2022-008",
-      "title": "Club lecture jeunesse — Lancement",
-      "cat": "Jeunesse",
-      "date": "2022-09-17",
-      "place": "Médiathèque jeunesse",
-      "partner": "Réseau des écoles partenaires",
-      "public": 90,
-      "docs": [
-        "Charte du club.pdf",
-        "Liste des premiers titres",
-        "Photos (22)"
-      ],
-      "tags": [
-        "lecture",
-        "jeunesse",
-        "club"
-      ],
-      "desc": "Lancement du club qui réunit depuis chaque mois une soixantaine de jeunes lecteurs autour d'un roman.",
+      "desc": "État de l'art du développement web moderne et retours de développeurs togolais en poste.",
       "status": "pub"
     },
     {
       "id": "IFT-2026-015",
-      "title": "Atelier podcast — Voix de la médiathèque",
-      "cat": "Numérique",
+      "title": "Atelier IA générative — Prompts et outils",
+      "cat": "Formation",
       "date": "2026-12-06",
-      "place": "Médiathèque",
-      "partner": "Les Pros de la Tech",
-      "public": 28,
+      "place": "Institut français du Togo, Lomé",
+      "partner": "Data et IA Togo",
+      "public": 0,
       "docs": [
-        "Fiche atelier.pdf"
+        "Compte rendu.pdf",
+        "Photos de l'événement",
+        "Liste de présence (anonymisée)"
       ],
       "tags": [
-        "podcast",
-        "jeunesse"
+        "ia",
+        "atelier"
       ],
-      "desc": "Initiation au podcast pour les jeunes usagers de la médiathèque.",
+      "desc": "Atelier déposé par la communauté, en attente de validation par l'Institut.",
       "status": "wait"
     }
   ],
   "partners": [
     {
-      "name": "Collectif Scènes de Lomé",
-      "domain": "Musique et spectacle vivant",
-      "city": "Lomé",
-      "since": 2016,
-      "color": "#173A6B"
-    },
-    {
-      "name": "Association Ciné-Togo",
-      "domain": "Cinéma et audiovisuel",
-      "city": "Lomé",
-      "since": 2018,
-      "color": "#17171C"
-    },
-    {
-      "name": "Collectif Slam Lomé",
-      "domain": "Slam et écriture jeunesse",
-      "city": "Lomé",
-      "since": 2020,
-      "color": "#006A4E"
-    },
-    {
-      "name": "Réseau des écoles partenaires",
-      "domain": "Éducation et francophonie",
-      "city": "Tout le Togo",
-      "since": 2014,
-      "color": "#7A5C00"
-    },
-    {
-      "name": "Université de Lomé",
-      "domain": "Recherche et débat d'idées",
-      "city": "Lomé",
-      "since": 2012,
-      "color": "#3E4A6B"
-    },
-    {
-      "name": "Studio Kossi",
-      "domain": "Photographie et patrimoine",
+      "name": "Les Pros de la Tech",
+      "domain": "Communauté tech généraliste",
       "city": "Lomé",
       "since": 2021,
-      "color": "#8A2A3B"
+      "color": "#2456E6",
+      "referent": "Référent LPT (exemple)",
+      "membres": 850
     },
     {
-      "name": "Les Pros de la Tech",
-      "domain": "Numérique et innovation",
+      "name": "Python Lomé",
+      "domain": "Python et data",
       "city": "Lomé",
-      "since": 2025,
-      "color": "#0F4C5C"
+      "since": 2022,
+      "color": "#173A6B",
+      "referent": "Référente Python (exemple)",
+      "membres": 420
+    },
+    {
+      "name": "JavaScript Lomé",
+      "domain": "Web et JavaScript",
+      "city": "Lomé",
+      "since": 2022,
+      "color": "#B45309",
+      "referent": "Référent JS (exemple)",
+      "membres": 510
+    },
+    {
+      "name": "Data et IA Togo",
+      "domain": "Données et intelligence artificielle",
+      "city": "Lomé",
+      "since": 2023,
+      "color": "#7C3AED",
+      "referent": "Référente Data (exemple)",
+      "membres": 365
+    },
+    {
+      "name": "Cybersécurité Lomé",
+      "domain": "Sécurité informatique",
+      "city": "Lomé",
+      "since": 2023,
+      "color": "#047857",
+      "referent": "Référent Cyber (exemple)",
+      "membres": 290
+    },
+    {
+      "name": "Robotique et IoT Lomé",
+      "domain": "Robotique et objets connectés",
+      "city": "Lomé",
+      "since": 2024,
+      "color": "#0E7490",
+      "referent": "Référent IoT (exemple)",
+      "membres": 180
+    },
+    {
+      "name": "Women in Tech Lomé",
+      "domain": "Femmes dans la tech",
+      "city": "Lomé",
+      "since": 2022,
+      "color": "#BE185D",
+      "referent": "Référente WiT (exemple)",
+      "membres": 340
+    }
+  ],
+  "conventions": [
+    {
+      "id": "CONV-2024-001",
+      "communaute": "Les Pros de la Tech",
+      "objet": "Hébergement des meetups mensuels et du hackathon annuel",
+      "debut": "2024-10-05",
+      "echeance": "2027-10-05",
+      "statut": "active"
+    },
+    {
+      "id": "CONV-2025-002",
+      "communaute": "Python Lomé",
+      "objet": "Ateliers mensuels Python, salle et vidéoprojecteur",
+      "debut": "2025-01-15",
+      "echeance": "2027-01-15",
+      "statut": "active"
+    },
+    {
+      "id": "CONV-2025-003",
+      "communaute": "Women in Tech Lomé",
+      "objet": "Programme de mentorat des jeunes femmes dans la tech",
+      "debut": "2025-03-01",
+      "echeance": "2026-12-31",
+      "statut": "active"
+    },
+    {
+      "id": "CONV-2023-004",
+      "communaute": "JavaScript Lomé",
+      "objet": "Conférences trimestrielles JavaScript",
+      "debut": "2023-11-01",
+      "echeance": "2025-11-01",
+      "statut": "expiree"
     }
   ]
 }

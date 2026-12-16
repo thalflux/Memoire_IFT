@@ -55,6 +55,8 @@ function saveDb(db) {
   fs.renameSync(DB_FILE + ".tmp", DB_FILE);
 }
 let db = loadDb();
+db.conventions = db.conventions || structuredClone(SEED.conventions || []);
+db.audit = db.audit || [];
 const DATABASE_URL = process.env.DATABASE_URL || "";
 const store = require("./store");
 async function persist(item, removed) {
@@ -98,13 +100,14 @@ function readBody(req) {
     req.on("end", () => { try { const v = JSON.parse(raw || "{}"); resolve(v && typeof v === "object" ? v : {}); } catch { resolve({}); } });
   });
 }
-const isAdmin = req => {
+const sessionOf = req => {
   const id = tokenId(bearer(req)), x = sessions.get(id), now = Date.now();
-  if (!x) return false;
-  if (now > x.end || now - x.seen > 30 * 60e3) { sessions.delete(id); return false; }
+  if (!x) return null;
+  if (now > x.end || now - x.seen > 30 * 60e3) { sessions.delete(id); return null; }
   x.seen = now;
-  return true;
+  return x; // { end, seen, username, role, communaute }
 };
+const isAdmin = req => Boolean(sessionOf(req));
 function rateLimit(req, key, max, windowMs, global) {
   const id = (global ? "*" : clientIp(req)) + ":" + key;
   const now = Date.now();
@@ -130,9 +133,11 @@ async function checkAdmin(username, password) {
   const acc = DATABASE_URL ? await store.getAdmin(u) : loadAdmins().find(a => a.username === u);
   const hash = await scrypt(String(password), Buffer.from(acc ? acc.salt : "00".repeat(16), "hex"), 64);
   if (acc) {
-    return crypto.timingSafeEqual(hash, Buffer.from(acc.hash, "hex")) ? u : null;
+    return crypto.timingSafeEqual(hash, Buffer.from(acc.hash, "hex"))
+      ? { username: u, role: acc.role || "admin", communaute: acc.communaute || "" } : null;
   }
-  if (u === "admin" && ADMIN_PASSWORD && safeEqual(password, ADMIN_PASSWORD)) return "admin";
+  if (u === "admin" && ADMIN_PASSWORD && safeEqual(password, ADMIN_PASSWORD))
+    return { username: "admin", role: "admin", communaute: "" };
   return null;
 }
 if (ADMIN_PASSWORD && ADMIN_PASSWORD.length < 12) throw new Error("ADMIN_PASSWORD : 12 caracteres minimum");
@@ -141,7 +146,11 @@ function clientIp(req) {
   return h && net.isIP(h) ? h : req.socket.remoteAddress || "?";
 }
 function audit(req, action, detail = "") {
-  console.log(`[AUDIT] ${new Date().toISOString()} ${clientIp(req)} ${action} ${String(detail).replace(/[^\w.@-]/g, "_").slice(0, 60)}`);
+  const who = (sessionOf(req) || {}).username || "-";
+  const entry = { date: new Date().toISOString(), ip: clientIp(req), user: who, action, detail: String(detail).slice(0, 120) };
+  console.log(`[AUDIT] ${entry.date} ${entry.ip} ${who} ${action} ${entry.detail.replace(/[^\w.@-]/g, "_").slice(0, 60)}`);
+  db.audit = db.audit || []; db.audit.unshift(entry); db.audit = db.audit.slice(0, 500);
+  if (DATABASE_URL) store.putAudit(entry); else { try { saveDb(db); } catch {} }
 }
 const tokenId = t => crypto.createHash("sha256").update(t).digest("hex");
 const bearer = req => (req.headers.authorization || "").replace(/^Bearer /, "");
@@ -333,9 +342,9 @@ const server = http.createServer(async (req, res) => {
       const token = crypto.randomBytes(32).toString("hex");
       for (const [id, x] of sessions) if (Date.now() > x.end) sessions.delete(id);
       if (sessions.size >= 50) sessions.delete(sessions.keys().next().value);
-      sessions.set(tokenId(token), { end: Date.now() + 4 * 3600e3, seen: Date.now() });
-      audit(req, "login", user);
-      return send(res, 200, { token, username: user });
+      sessions.set(tokenId(token), { end: Date.now() + 4 * 3600e3, seen: Date.now(), username: user.username, role: user.role, communaute: user.communaute });
+      audit(req, "login", user.username + " (" + user.role + ")");
+      return send(res, 200, { token, username: user.username, role: user.role, communaute: user.communaute });
     }
     if (p.startsWith("/api/admin/")) {
       if (!isAdmin(req)) return send(res, 401, { error: "Connexion admin requise" });
@@ -343,10 +352,73 @@ const server = http.createServer(async (req, res) => {
         sessions.delete(tokenId(bearer(req))); audit(req, "logout");
         return send(res, 200, { ok: true });
       }
-      if (p === "/api/admin/subscribers") return send(res, 200, await listSubscribers());
+      const sess = sessionOf(req);
+      const adminOnly = () => sess.role === "admin";
+      /* Conventions : registre etanche, Admin Institut uniquement (brief) */
+      if (p === "/api/admin/conventions" && req.method === "GET") {
+        if (!adminOnly()) return send(res, 403, { error: "Registre des conventions réservé à l'Admin Institut" });
+        const now = Date.now();
+        return send(res, 200, db.conventions.map(c => ({ ...c,
+          joursRestants: Math.round((new Date(c.echeance) - now) / 864e5),
+          alerte: new Date(c.echeance) < now ? "expiree" : (new Date(c.echeance) - now < 90 * 864e5 ? "bientot" : "ok") })));
+      }
+      if (p === "/api/admin/conventions" && req.method === "POST") {
+        if (!adminOnly()) return send(res, 403, { error: "Registre des conventions réservé à l'Admin Institut" });
+        const b = await readBody(req);
+        const str = (v, max) => typeof v === "string" ? v.trim().slice(0, max) : "";
+        const conv = { id: "CONV-" + new Date().getFullYear() + "-" + String(db.conventions.length + 1).padStart(3, "0"),
+          communaute: str(b.communaute, 120), objet: str(b.objet, 300),
+          debut: str(b.debut, 10), echeance: str(b.echeance, 10), statut: "active" };
+        if (!conv.communaute || !conv.objet || !/^\d{4}-\d{2}-\d{2}$/.test(conv.echeance))
+          return send(res, 400, { error: "Communauté, objet et échéance (AAAA-MM-JJ) requis" });
+        db.conventions.unshift(conv); if (DATABASE_URL) await store.putConvention(conv); else saveDb(db);
+        audit(req, "convention-creation", conv.id + " " + conv.communaute);
+        return send(res, 201, conv);
+      }
+      const cm = p.match(/^\/api\/admin\/conventions\/([\w-]+)\/delete$/);
+      if (cm && req.method === "POST") {
+        if (!adminOnly()) return send(res, 403, { error: "Registre des conventions réservé à l'Admin Institut" });
+        db.conventions = db.conventions.filter(c => c.id !== cm[1]);
+        if (DATABASE_URL) await store.delConvention(cm[1]); else saveDb(db);
+        audit(req, "convention-suppression", cm[1]);
+        return send(res, 200, { ok: true });
+      }
+      /* Journal des actions sensibles : Admin Institut uniquement */
+      if (p === "/api/admin/journal") {
+        if (!adminOnly()) return send(res, 403, { error: "Journal réservé à l'Admin Institut" });
+        return send(res, 200, db.audit || []);
+      }
+      /* Bilan chiffre pour les rapports d'activite */
+      if (p === "/api/admin/bilan") {
+        const pub = published();
+        const parAnnee = {}, parCat = {}, parCommunaute = {};
+        for (const a of pub) {
+          const y = String(a.date).slice(0, 4);
+          parAnnee[y] = parAnnee[y] || { evenements: 0, participants: 0 };
+          parAnnee[y].evenements++; parAnnee[y].participants += a.public || 0;
+          parCat[a.cat] = (parCat[a.cat] || 0) + 1;
+          parCommunaute[a.partner] = parCommunaute[a.partner] || { evenements: 0, participants: 0 };
+          parCommunaute[a.partner].evenements++; parCommunaute[a.partner].participants += a.public || 0;
+        }
+        const now = Date.now();
+        return send(res, 200, {
+          communautes: db.partners.length,
+          membres: db.partners.reduce((t, x) => t + (x.membres || 0), 0),
+          evenements: pub.length, enValidation: queued().length,
+          participants: pub.reduce((t, a) => t + (a.public || 0), 0),
+          conventionsActives: db.conventions.filter(c => new Date(c.echeance) >= now).length,
+          conventionsBientotExpirees: db.conventions.filter(c => { const d = new Date(c.echeance) - now; return d >= 0 && d < 90 * 864e5; }).length,
+          parAnnee, parCat, parCommunaute
+        });
+      }
+      if (p === "/api/admin/subscribers") {
+        if (!adminOnly()) return send(res, 403, { error: "Réservé à l'Admin Institut" });
+        return send(res, 200, await listSubscribers());
+      }
       if (p === "/api/admin/queue") return send(res, 200, queued());
       const m = p.match(/^\/api\/admin\/archives\/([\w-]+)\/(approve|reject)$/);
       if (m && req.method === "POST") {
+        if (!adminOnly()) return send(res, 403, { error: "Validation réservée à l'Admin Institut" });
         const item = queued().find(a => a.id === m[1]); // seulement la file d'attente
         if (!item) return send(res, 404, { error: "Fiche introuvable" });
         if (m[2] === "approve") {
@@ -362,6 +434,7 @@ const server = http.createServer(async (req, res) => {
       }
       const dm = p.match(/^\/api\/admin\/archives\/([\w-]+)\/delete$/);
       if (dm && req.method === "POST") {
+        if (!adminOnly()) return send(res, 403, { error: "Suppression réservée à l'Admin Institut" });
         const item = db.archives.find(a => a.id === dm[1]);
         if (!item) return send(res, 404, { error: "Fiche introuvable" });
         if (DATABASE_URL) await store.del(item.id);

@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Mémoire IFT — Archives de l'Institut français du Togo</title>
-<meta name="description" content="Plateforme centralisée d'archivage des événements et des communautés partenaires de l'Institut français du Togo.">
+<meta name="description" content="Portail des communautés tech de Lomé : registre, événements, conventions et impact de l'Institut français du Togo.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -47,7 +47,7 @@
     <div class="hero-glow" aria-hidden="true"></div>
     <p class="hero-badge"><span class="dot-red"></span> Archives de l'Institut français du Togo</p>
     <h1>Nous gardons <em>la mémoire</em><br>vivante, <em>ensemble</em></h1>
-    <p class="lede">Événements, communautés partenaires, photos et affiches : tout ce que l'Institut a vécu, classé au même endroit, cherchable en quelques secondes.</p>
+    <p class="lede">Communautés tech de Lomé, leurs référents, leurs événements et leurs conventions avec l'Institut : tout est centralisé, cherchable en quelques secondes.</p>
     <form class="searchbar" id="heroSearch" role="search">
       <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
       <input id="heroInput" type="search" placeholder="Chercher un événement, un partenaire, une année…" autocomplete="off">
@@ -55,9 +55,9 @@
     </form>
     <div class="suggestions">
       <span>Fréquent :</span>
-      <button type="button" data-suggest="musique">Fête de la musique</button>
-      <button type="button" data-suggest="slam">Slam</button>
-      <button type="button" data-suggest="cinéma">Cinéma</button>
+      <button type="button" data-suggest="musique">Meetup Python</button>
+      <button type="button" data-suggest="slam">Hackathon</button>
+      <button type="button" data-suggest="python">Python</button>
       <button type="button" data-suggest="2024">2024</button>
     </div>
 
@@ -80,7 +80,7 @@
     <div><strong data-count="0" data-stat="archives">0</strong><span>archives publiées</span></div>
     <div><strong data-count="0" data-stat="partners">0</strong><span>communautés partenaires</span></div>
     <div><strong data-count="0" data-stat="docs">0</strong><span>documents rattachés</span></div>
-    <div><strong data-count="0" data-stat="cats">0</strong><span>catégories culturelles</span></div>
+    <div><strong data-count="0" data-stat="cats">0</strong><span>domaines tech</span></div>
   </section>
 
   <!-- ============ ARCHIVES ============ -->
@@ -135,11 +135,11 @@
     <div class="bx">
       <div class="bx-bar"><b>MÉMOIRE IFT</b><nav><a href="#archives">Archives</a><a href="#communautes">Communautés</a><a href="#chronologie">Chronologie</a><a href="#assistant">Assistant</a></nav><button type="button" data-open-add>Proposer une archive</button><span class="bx-menu" aria-hidden="true"></span></div>
       <article class="bx-c bx-hero"><div class="bx-disc"><img src="assets/musique.jpg" alt="Concert à l'Institut"><span class="reed" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div><h3>Institut français du Togo —<br>Nos communautés</h3><a class="bx-go" href="#archives" aria-label="Voir les archives"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a><p>Créer quelque chose<br>de plus grand<br>que soi</p></article>
-      <article class="bx-c bx-mid"><div class="bx-top"><img src="assets/debat.jpg" alt="Rencontre avec les partenaires"><span class="reed" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div><div class="bx-body"><span class="bx-blob" aria-hidden="true"></span><h3>Elles font vivre la culture à Lomé</h3><p>Leurs événements, retrouvables par tous.</p><a class="bx-go sm" href="#chronologie" aria-label="Voir la chronologie"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a></div></article>
+      <article class="bx-c bx-mid"><div class="bx-top"><img src="assets/debat.jpg" alt="Rencontre avec les partenaires"><span class="reed" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div><div class="bx-body"><span class="bx-blob" aria-hidden="true"></span><h3>Elles font vivre la tech à Lomé</h3><p>Leurs meetups et formations, retrouvables par tous.</p><a class="bx-go sm" href="#chronologie" aria-label="Voir la chronologie"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a></div></article>
       <article class="bx-c bx-tall"><img src="assets/cinema.jpg" alt="Projection de cinéma"><span class="reed" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><p>Nous gardons<br>la mémoire<br>— pour inspirer</p></article>
-      <article class="bx-c bx-stat"><span class="bx-tag">communautés</span><a class="bx-go xs" href="#communautes" aria-label="Voir les communautés"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a><p>partenaires actifs<br>dans tout le Togo</p><strong>+86</strong></article>
-      <article class="bx-c bx-stat blue"><span class="bx-tag">archives</span><a class="bx-go xs" href="#archives" aria-label="Voir les archives"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a><p>événements documentés<br>avec les partenaires</p><strong id="pbArchiveCount">+10</strong></article>
-      <article class="bx-c bx-tags" aria-label="Domaines"><span style="left:3%;top:58%;rotate:44deg">Musique</span><span style="left:25%;top:30%;rotate:-32deg">Cinéma</span><span style="left:30%;top:50%;rotate:38deg">Slam</span><span style="left:47%;top:9%;rotate:0deg">Photo</span><span style="left:57%;top:11%;rotate:-40deg">Numérique</span><span style="left:79%;top:16%;rotate:52deg">Jeunesse</span><span style="left:29%;top:64%;rotate:0deg">Francophonie</span><span style="left:4%;top:7%;rotate:8deg">Littérature</span><span style="left:77%;top:60%;rotate:-8deg">Débats</span><span style="left:65%;top:56%;rotate:64deg">Lecture</span><span style="left:45%;top:38%;rotate:0deg">Scène</span><span style="left:44%;top:82%;rotate:0deg">Ateliers</span><i></i></article>
+      <article class="bx-c bx-stat"><span class="bx-tag">communautés</span><a class="bx-go xs" href="#communautes" aria-label="Voir les communautés"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a><p>communautés tech<br>à Lomé</p><strong id="pbPartnerCount">7</strong></article>
+      <article class="bx-c bx-stat blue"><span class="bx-tag">archives</span><a class="bx-go xs" href="#archives" aria-label="Voir les archives"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a><p>événements documentés<br>avec les communautés</p><strong id="pbArchiveCount">+10</strong></article>
+      <article class="bx-c bx-tags" aria-label="Domaines"><span style="left:3%;top:58%;rotate:44deg">Python</span><span style="left:25%;top:30%;rotate:-32deg">JavaScript</span><span style="left:30%;top:50%;rotate:38deg">Hackathon</span><span style="left:47%;top:9%;rotate:0deg">Data</span><span style="left:57%;top:11%;rotate:-40deg">Numérique</span><span style="left:79%;top:16%;rotate:52deg">Jeunesse</span><span style="left:29%;top:64%;rotate:0deg">Cybersécurité</span><span style="left:4%;top:7%;rotate:8deg">Robotique</span><span style="left:77%;top:60%;rotate:-8deg">Meetups</span><span style="left:65%;top:56%;rotate:64deg">IA</span><span style="left:45%;top:38%;rotate:0deg">Code</span><span style="left:44%;top:82%;rotate:0deg">Formations</span><i></i></article>
     </div>
     <div class="partner-stage">
       <div class="chaos">
@@ -261,7 +261,7 @@
         </div>
       </nav>
       <form class="footer-news" id="newsForm">
-        <p><span>La culture avance vite.</span><strong>Ne manquez aucun événement.</strong></p>
+        <p><span>La tech avance vite.</span><strong>Ne manquez aucun événement.</strong></p>
         <span class="footer-news-row">
           <input type="email" required placeholder="Votre adresse email" aria-label="Votre adresse email">
           <button type="submit">S'abonner</button>
@@ -295,7 +295,16 @@
     </form>
     <p class="login-foot">Accès réservé aux référents archives de l'Institut français du Togo.</p>
     <a class="login-back" href="/">← Retour au site public</a>
-    </div>
+    
+    <section class="panel dash-view-hidden" id="bilanPanel">
+      <div class="panel-head"><h3 class="dash-h3">Bilan chiffré — impact jeunesse</h3></div>
+      <div id="bilanView"></div>
+    </section>
+    <section class="panel dash-view-hidden" id="journalPanel">
+      <div class="panel-head"><h3 class="dash-h3">Journal des actions sensibles</h3><span class="badge">Admin Institut uniquement</span></div>
+      <div id="journalView"></div>
+    </section>
+</div>
   </div>
 </div>
 <div class="admin-overlay" id="adminOverlay" hidden role="dialog" aria-modal="true" aria-labelledby="adminTitle">
@@ -311,7 +320,9 @@
       <button type="button" data-dash-view="recent"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="5" rx="1"/><path d="M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8"/><path d="M10 12h4"/></svg>Archives publiées</button>
       <button type="button" data-dash-view="notion"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.6-6.4"/><path d="M21 3v6h-6"/></svg>Synchronisation Notion</button>
       <button type="button" data-dash-view="partners"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.9"/><path d="M16 3.1a4 4 0 0 1 0 7.8"/></svg>Communautés</button>
+      <button type="button" data-dash-view="conventions"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M9 13h6M9 17h6"/></svg>Conventions</button><button type="button" data-dash-view="bilan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M8 17v-6M13 17V7M18 17v-9"/></svg>Bilan chiffré</button><button type="button" data-dash-view="journal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 8v4l3 2"/><circle cx="12" cy="12" r="9"/></svg>Journal d'audit</button>
     </nav>
+    
     <p class="dash-nav-label">Communautés actives</p>
     <div id="dashSidePartners"></div>
     <div class="dash-side-foot">
@@ -364,6 +375,19 @@
         </section>
       </div>
     </div>
+
+    <section class="panel dash-view-hidden" id="conventionsPanel">
+      <div class="panel-head"><h3 class="dash-h3">Registre des conventions</h3><span class="badge">Admin Institut uniquement</span></div>
+      <p class="q-meta" style="margin-bottom:1rem">Registre étanche : invisible pour le public et les responsables de communauté. Alertes automatiques à 90 jours de l'échéance.</p>
+      <div id="conventionsView"></div>
+      <form id="convForm" class="conv-form">
+        <input name="communaute" placeholder="Communauté" required>
+        <input name="objet" placeholder="Objet de la convention" required>
+        <label>Début<input name="debut" type="date" required></label>
+        <label>Échéance<input name="echeance" type="date" required></label>
+        <button type="submit" class="login-btn" style="width:auto">Enregistrer la convention</button>
+      </form>
+    </section>
     <p class="admin-note">Accès réservé aux référents de l'Institut.</p>
   </div>
  </div>
@@ -387,14 +411,13 @@
       <button class="drawer-close static" type="button" data-close-add aria-label="Fermer">✕</button>
     </div>
     <label>Titre de l'événement *
-      <input name="title" required placeholder="Ex. : Concert de rentrée — Scène ouverte">
+      <input name="title" required placeholder="Ex. : Meetup Python — Automatiser avec Python">
     </label>
     <div class="form-row">
       <label>Catégorie
         <select name="category">
-          <option>Musique</option><option>Cinéma</option><option>Littérature</option>
-          <option>Arts visuels</option><option>Jeunesse</option><option>Débat d'idées</option>
-          <option>Francophonie</option><option>Numérique</option>
+          <option>Meetup</option><option>Formation</option><option>Conférence</option>
+          <option>Hackathon</option><option>Atelier</option><option>Rencontre</option>
         </select>
       </label>
       <label>Date
@@ -406,15 +429,16 @@
         <input name="place" placeholder="Ex. : Grande salle, IFT Lomé">
       </label>
       <label>Partenaire
-        <input name="partner" placeholder="Ex. : Collectif Slam Lomé">
+        <input name="partner" placeholder="Ex. : Python Lomé">
       </label>
     </div>
     <label>Description
       <textarea name="desc" rows="3" placeholder="Contexte, déroulé, retombées… L'IA proposera ensuite tags et résumé."></textarea>
     </label>
     <label>Mots-clés (séparés par des virgules)
-      <input name="tags" placeholder="concert, jeunesse, plein air">
+      <input name="tags" placeholder="python, meetup, jeunesse">
     </label>
+    <label class="consent"><input type="checkbox" name="consent" required> Je consens au traitement de ces informations par l'Institut français du Togo pour l'archivage de l'événement (RGPD et loi togolaise n° 2019-014). Aucune donnée personnelle de participant n'est demandée.</label>
     <p class="form-note">La fiche part en file de validation. Elle apparaîtra dans les archives dès approbation par un référent.</p>
     <div class="modal-actions">
       <button class="btn btn-outline" type="button" data-close-add>Annuler</button>

@@ -3,8 +3,7 @@
 
 /* ---------- Données initiales (repli local si le serveur est injoignable) ---------- */
 const COLORS = {
-  "Musique":"#173A6B","Cinéma":"#17171C","Littérature":"#6B3A17","Arts visuels":"#8A2A3B",
-  "Jeunesse":"#006A4E","Débat d'idées":"#3E4A6B","Francophonie":"#7A5C00","Numérique":"#0F4C5C"
+  "Meetup":"#173A6B","Formation":"#006A4E","Conférence":"#3E4A6B","Hackathon":"#8A2A3B","Atelier":"#0F4C5C","Rencontre":"#7A5C00"
 };
 
 
@@ -17,34 +16,14 @@ const IMAGES={
   "IFT-2023-019":"assets/jazz.jpg","IFT-2022-008":"assets/lecture.jpg"
 };
 const CAT_IMAGES={
-  "Musique":"assets/musique.jpg","Cinéma":"assets/cinema.jpg","Littérature":"assets/litterature.jpg",
-  "Arts visuels":"assets/photo.jpg","Jeunesse":"assets/jeunesse.jpg","Débat d'idées":"assets/debat.jpg",
-  "Francophonie":"assets/francophonie.jpg","Numérique":"assets/hackathon.jpg"
+  "Meetup":"assets/debat.jpg","Formation":"assets/jeunesse.jpg","Conférence":"assets/francophonie.jpg",
+  "Hackathon":"assets/hackathon.jpg","Atelier":"assets/photo.jpg","Rencontre":"assets/musique.jpg"
 };
-const imgOf=a=>a.img||IMAGES[a.id]||CAT_IMAGES[a.cat]||CAT_IMAGES["Musique"];
+const imgOf=a=>a.img||IMAGES[a.id]||CAT_IMAGES[a.cat]||CAT_IMAGES["Meetup"];
 
-const SEED = [
-  {id:"IFT-2026-014",title:"Hackathon IFT — Plateformes pour la culture",cat:"Numérique",date:"2026-12-19",place:"Grande salle, IFT Lomé",partner:"Les Pros de la Tech",public:120,docs:["Brief du défi.pdf","Photos des équipes (48)","Présentations finalistes.pptx"],tags:["hackathon","innovation","jeunesse"],desc:"Finale du hackathon : des équipes de jeunes développeurs présentent leurs solutions pour archiver et valoriser les événements et communautés partenaires de l'Institut.",status:"pub"},
-  {id:"IFT-2026-009",title:"Fête de la musique — Scène des quartiers",cat:"Musique",date:"2026-06-21",place:"Jardin de l'Institut",partner:"Collectif Scènes de Lomé",public:1400,docs:["Affiche officielle.pdf","Setlist et captation audio","Photos (212)"],tags:["concert","plein air","fanfares"],desc:"Dix groupes issus des quartiers de Lomé se relaient jusqu'à minuit. Première édition avec une scène dédiée aux fanfares scolaires.",status:"pub"},
-  {id:"IFT-2025-031",title:"Nuit des idées — « Vivre ensemble »",cat:"Débat d'idées",date:"2025-01-23",place:"Médiathèque",partner:"Université de Lomé",public:260,docs:["Programme annoté.pdf","Enregistrement des tables rondes","Revue de presse"],tags:["philosophie","débat","université"],desc:"Philosophes, artistes et étudiants débattent jusqu'à 2 h du matin. La table ronde sur les langues togolaises a fait salle comble.",status:"pub"},
-  {id:"IFT-2025-018",title:"Semaine de la Francophonie — Dictée géante",cat:"Francophonie",date:"2025-03-20",place:"Cour centrale",partner:"Réseau des écoles partenaires",public:850,docs:["Texte de la dictée.pdf","Palmarès des lauréats","Photos (96)"],tags:["langue française","écoles","concours"],desc:"850 élèves et adultes planchent sur le même texte, lu par une écrivaine togolaise. Remise des prix le soir même.",status:"pub"},
-  {id:"IFT-2024-042",title:"Festival de cinéma — Regards d'Afrique",cat:"Cinéma",date:"2024-11-14",place:"Salle de cinéma",partner:"Association Ciné-Togo",public:2100,docs:["Catalogue du festival.pdf","Affiches des films","Interviews des réalisateurs"],tags:["festival","projection","réalisateurs"],desc:"Quatre jours, dix-huit films, trois avant-premières. Les rencontres avec les réalisateurs sont archivées en vidéo.",status:"pub"},
-  {id:"IFT-2024-027",title:"Atelier slam — Écrire sa ville",cat:"Jeunesse",date:"2024-07-08",place:"Médiathèque jeunesse",partner:"Collectif Slam Lomé",public:64,docs:["Textes des participants.pdf","Vidéo de la restitution","Bilan de l'atelier"],tags:["slam","écriture","jeunesse","atelier"],desc:"Cinq jours d'écriture avec 32 jeunes de 14 à 20 ans, restitution publique le samedi devant les familles.",status:"pub"},
-  {id:"IFT-2024-011",title:"Exposition photo — Lomé, ville-mémoire",cat:"Arts visuels",date:"2024-04-05",place:"Galerie de l'Institut",partner:"Studio Kossi",public:980,docs:["Catalogue d'exposition.pdf","Tirages numérisés (40)","Livre d'or scanné"],tags:["photographie","patrimoine","exposition"],desc:"Quarante photographies d'archives et contemporaines racontent un siècle de la capitale. L'exposition a ensuite tourné dans trois villes.",status:"pub"},
-  {id:"IFT-2023-036",title:"Rencontre littéraire — Écrire entre deux langues",cat:"Littérature",date:"2023-10-12",place:"Médiathèque",partner:"Éditions Graines de Pensées",public:180,docs:["Enregistrement audio","Bibliographie conseillée.pdf","Photos (34)"],tags:["littérature","auteurs","rencontre"],desc:"Trois romanciers togolais et béninois échangent sur l'écriture en français nourrie des langues du quotidien.",status:"pub"},
-  {id:"IFT-2023-019",title:"Concert — Afro-jazz sous les étoiles",cat:"Musique",date:"2023-06-21",place:"Jardin de l'Institut",partner:"Collectif Scènes de Lomé",public:1100,docs:["Affiche.pdf","Captation vidéo","Photos (158)"],tags:["concert","jazz","plein air"],desc:"Le quartet invité joue avec les élèves de l'école de musique partenaire. Moment fort de la saison.",status:"pub"},
-  {id:"IFT-2022-008",title:"Club lecture jeunesse — Lancement",cat:"Jeunesse",date:"2022-09-17",place:"Médiathèque jeunesse",partner:"Réseau des écoles partenaires",public:90,docs:["Charte du club.pdf","Liste des premiers titres","Photos (22)"],tags:["lecture","jeunesse","club"],desc:"Lancement du club qui réunit depuis chaque mois une soixantaine de jeunes lecteurs autour d'un roman.",status:"pub"}
-];
+const SEED = [{"id": "IFT-2026-014", "title": "Hackathon IFT — Portail des communautés tech", "cat": "Hackathon", "date": "2026-12-19", "place": "Institut français du Togo, Lomé", "partner": "Les Pros de la Tech", "public": 120, "docs": ["Compte rendu.pdf", "Photos de l'événement", "Liste de présence (anonymisée)"], "tags": ["hackathon", "jeunesse", "innovation"], "desc": "Finale du hackathon : les équipes présentent le portail de centralisation des communautés tech de Lomé, de leurs événements et des conventions.", "status": "pub"}, {"id": "IFT-2026-009", "title": "Meetup Python — Automatiser avec Python", "cat": "Meetup", "date": "2026-06-21", "place": "Institut français du Togo, Lomé", "partner": "Python Lomé", "public": 140, "docs": ["Compte rendu.pdf", "Photos de l'événement", "Liste de présence (anonymisée)"], "tags": ["python", "meetup", "automatisation"], "desc": "Meetup mensuel : scripts d'automatisation, retours d'expérience et réseautage entre développeurs Python de Lomé.", "status": "pub"}, {"id": "IFT-2026-007", "title": "Atelier JavaScript — Premiers pas avec React", "cat": "Formation", "date": "2026-05-16", "place": "Institut français du Togo, Lomé", "partner": "JavaScript Lomé", "public": 85, "docs": ["Compte rendu.pdf", "Photos de l'événement", "Liste de présence (anonymisée)"], "tags": ["javascript", "react", "atelier"], "desc": "Atelier pratique de trois heures : construire une première application React, déployée en fin de séance.", "status": "pub"}, {"id": "IFT-2025-031", "title": "Conférence Data et IA — L'IA au service du Togo", "cat": "Conférence", "date": "2025-11-08", "place": "Institut français du Togo, Lomé", "partner": "Data et IA Togo", "public": 260, "docs": ["Compte rendu.pdf", "Photos de l'événement", "Liste de présence (anonymisée)"], "tags": ["data", "ia", "conférence"], "desc": "Conférence et table ronde sur les usages de l'intelligence artificielle dans l'éducation et l'administration togolaises.", "status": "pub"}, {"id": "IFT-2025-024", "title": "Formation cybersécurité — Hygiène numérique", "cat": "Formation", "date": "2025-09-20", "place": "Institut français du Togo, Lomé", "partner": "Cybersécurité Lomé", "public": 95, "docs": ["Compte rendu.pdf", "Photos de l'événement", "Liste de présence (anonymisée)"], "tags": ["cybersécurité", "formation", "jeunesse"], "desc": "Formation d'une journée pour les jeunes : mots de passe, phishing, protection des données personnelles.", "status": "pub"}, {"id": "IFT-2025-018", "title": "Démo Robotique — Robots et capteurs", "cat": "Atelier", "date": "2025-07-12", "place": "Institut français du Togo, Lomé", "partner": "Robotique et IoT Lomé", "public": 70, "docs": ["Compte rendu.pdf", "Photos de l'événement", "Liste de présence (anonymisée)"], "tags": ["robotique", "iot", "démo"], "desc": "Démonstrations de robots et d'objets connectés construits par les membres de la communauté.", "status": "pub"}, {"id": "IFT-2025-011", "title": "Women in Tech — Parcours de femmes développeuses", "cat": "Rencontre", "date": "2025-03-08", "place": "Institut français du Togo, Lomé", "partner": "Women in Tech Lomé", "public": 180, "docs": ["Compte rendu.pdf", "Photos de l'événement", "Liste de présence (anonymisée)"], "tags": ["femmes", "tech", "témoignages"], "desc": "Témoignages et mentorat : des femmes togolaises racontent leur parcours dans les métiers du numérique.", "status": "pub"}, {"id": "IFT-2024-042", "title": "Meetup Les Pros de la Tech — Lancement du réseau", "cat": "Meetup", "date": "2024-10-05", "place": "Institut français du Togo, Lomé", "partner": "Les Pros de la Tech", "public": 210, "docs": ["Compte rendu.pdf", "Photos de l'événement", "Liste de présence (anonymisée)"], "tags": ["meetup", "réseau", "communautés"], "desc": "Rencontre fondatrice du réseau des communautés tech hébergées à l'Institut, charte commune signée.", "status": "pub"}, {"id": "IFT-2024-027", "title": "Atelier Python — Analyse de données", "cat": "Formation", "date": "2024-06-15", "place": "Institut français du Togo, Lomé", "partner": "Python Lomé", "public": 60, "docs": ["Compte rendu.pdf", "Photos de l'événement", "Liste de présence (anonymisée)"], "tags": ["python", "data", "pandas"], "desc": "Atelier pandas et visualisation pour débutants, jeux de données ouverts togolais.", "status": "pub"}, {"id": "IFT-2023-019", "title": "Conférence JavaScript — Le web moderne", "cat": "Conférence", "date": "2023-11-25", "place": "Institut français du Togo, Lomé", "partner": "JavaScript Lomé", "public": 150, "docs": ["Compte rendu.pdf", "Photos de l'événement", "Liste de présence (anonymisée)"], "tags": ["javascript", "web", "conférence"], "desc": "État de l'art du développement web moderne et retours de développeurs togolais en poste.", "status": "pub"}];
 
-const PARTNERS = [
-  {name:"Collectif Scènes de Lomé",domain:"Musique et spectacle vivant",city:"Lomé",since:2016,color:"#173A6B"},
-  {name:"Association Ciné-Togo",domain:"Cinéma et audiovisuel",city:"Lomé",since:2018,color:"#17171C"},
-  {name:"Collectif Slam Lomé",domain:"Slam et écriture jeunesse",city:"Lomé",since:2020,color:"#006A4E"},
-  {name:"Réseau des écoles partenaires",domain:"Éducation et francophonie",city:"Tout le Togo",since:2014,color:"#7A5C00"},
-  {name:"Université de Lomé",domain:"Recherche et débat d'idées",city:"Lomé",since:2012,color:"#3E4A6B"},
-  {name:"Studio Kossi",domain:"Photographie et patrimoine",city:"Lomé",since:2021,color:"#8A2A3B"},
-  {name:"Les Pros de la Tech",domain:"Numérique et innovation",city:"Lomé",since:2025,color:"#0F4C5C"}
-];
+const PARTNERS = [{"name": "Les Pros de la Tech", "domain": "Communauté tech généraliste", "city": "Lomé", "since": 2021, "color": "#2456E6", "referent": "Référent LPT (exemple)", "membres": 850}, {"name": "Python Lomé", "domain": "Python et data", "city": "Lomé", "since": 2022, "color": "#173A6B", "referent": "Référente Python (exemple)", "membres": 420}, {"name": "JavaScript Lomé", "domain": "Web et JavaScript", "city": "Lomé", "since": 2022, "color": "#B45309", "referent": "Référent JS (exemple)", "membres": 510}, {"name": "Data et IA Togo", "domain": "Données et intelligence artificielle", "city": "Lomé", "since": 2023, "color": "#7C3AED", "referent": "Référente Data (exemple)", "membres": 365}, {"name": "Cybersécurité Lomé", "domain": "Sécurité informatique", "city": "Lomé", "since": 2023, "color": "#047857", "referent": "Référent Cyber (exemple)", "membres": 290}, {"name": "Robotique et IoT Lomé", "domain": "Robotique et objets connectés", "city": "Lomé", "since": 2024, "color": "#0E7490", "referent": "Référent IoT (exemple)", "membres": 180}, {"name": "Women in Tech Lomé", "domain": "Femmes dans la tech", "city": "Lomé", "since": 2022, "color": "#BE185D", "referent": "Référente WiT (exemple)", "membres": 340}];
 
 const TIMELINE = [
   {year:"2012",count:"Premières fiches",text:"L'Institut commence à numériser affiches et programmes. Le fonds naît."},
@@ -86,7 +65,7 @@ function toast(msg){
   clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove("show"),3400);
 }
 function posterWord(a){
-  const map={"Musique":"Musique","Cinéma":"Cinéma","Littérature":"Livres","Arts visuels":"Images","Jeunesse":"Jeunesse","Débat d'idées":"Idées","Francophonie":"Français","Numérique":"Code"};
+  const map={"Meetup":"Meetup","Formation":"Formation","Conférence":"Conférence","Hackathon":"Hackathon","Atelier":"Atelier","Rencontre":"Rencontre"};
   return map[a.cat]||a.cat;
 }
 function posterHTML(a){
@@ -448,11 +427,11 @@ function renderDashboard(){
   renderFolders();
 }
 /* Vues du dashboard : chaque entree du menu affiche sa propre vue */
-const DASH_VIEWS={dashboard:null,queue:"queuePanel",recent:"recentPanel",folders:"foldersPanel",subs:"subsPanel",notion:"notionPanel",partners:"partnersPanel"};
+const DASH_VIEWS={dashboard:null,queue:"queuePanel",recent:"recentPanel",folders:"foldersPanel",subs:"subsPanel",notion:"notionPanel",partners:"partnersPanel",conventions:"conventionsPanel",bilan:"bilanPanel",journal:"journalPanel"};
 function showDashView(view){
   document.querySelectorAll("[data-dash-view]").forEach(b=>b.classList.toggle("active",b.dataset.dashView===view));
   const only=DASH_VIEWS[view];
-  ["queuePanel","recentPanel","statsPanel","notionPanel","partnersPanel"].forEach(id=>{
+  ["queuePanel","recentPanel","statsPanel","notionPanel","partnersPanel","foldersPanel","subsPanel","conventionsPanel","bilanPanel","journalPanel"].forEach(id=>{
     const el=document.getElementById(id); if(el)el.classList.toggle("dash-view-hidden",Boolean(only)&&id!==only);
   });
   const hero=document.querySelector(".dash-hero"),stats=document.getElementById("dashStats");
@@ -684,7 +663,7 @@ const _pc=$("#promptChip");if(_pc)_pc.textContent=archives.length+" fiches";
 const _pe=$("#promptExamples");if(_pe)_pe.addEventListener("click",()=>{$("#presetRow").scrollIntoView({behavior:"smooth",block:"center"});});
 function refreshAll(){renderRegister();renderFeatured();renderWall();renderChips();renderYears();renderGrid();renderPartners();renderQueue();renderSync();}
 renderTimeline();
-const _pb=document.querySelector("#pbArchiveCount");if(_pb)_pb.textContent="+"+archives.length;
+const _pb=document.querySelector("#pbArchiveCount");if(_pb)_pb.textContent="+"+archives.length;const _pp=document.querySelector("#pbPartnerCount");if(_pp)_pp.textContent=PARTNERS.length;
 
 /* ---------- V2 : archives à la une + mur défilant ---------- */
 let featIndex=0, featTimer;
@@ -707,8 +686,8 @@ function renderFeatured(){
       </span>
       <span class="showcase-copy">
         <span class="showcase-kicker">Une mémoire vivante</span>
-        <h3>La culture se partage, la mémoire reste.</h3>
-        <p>Retrouvez les événements, les artistes et les communautés qui font vivre l’Institut français du Togo.</p>
+        <h3>Les communautés se rencontrent, la mémoire reste.</h3>
+        <p>Retrouvez les événements, les référents et les communautés tech qui font vivre l’Institut français du Togo.</p>
       </span>
     </button>
     <button type="button" class="feat-card showcase-activity" data-open="${esc(picks[1].id)}" aria-label="Ouvrir une archive récente">
@@ -731,7 +710,7 @@ function renderFeatured(){
       <span class="cta-visual"><span class="cta-bolt">✦</span><span class="cta-orb"></span></span>
       <span class="showcase-copy cta-copy">
         <span class="showcase-kicker">Explorez notre patrimoine</span>
-        <h3>Valorisez la mémoire culturelle du Togo.</h3>
+        <h3>Valorisez la mémoire tech de Lomé.</h3>
         <p>Parcourez les histoires, les images et les rencontres qui racontent notre patrimoine commun.</p>
         <span class="cta-action"><span>↗</span> Explorer les archives</span>
       </span>
@@ -870,7 +849,7 @@ $("#loginForm")?.addEventListener("submit",async e=>{
   btn.disabled=true; btn.textContent="Connexion…"; err.hidden=true;
   try{
     const r=await apiFetch("/api/admin/login",{method:"POST",body:JSON.stringify({username:$("#loginUser").value.trim(),password:$("#loginPwd").value})});
-    adminToken=r.token; sessionStorage.setItem("memoire-ift-admin",adminToken); sessionStorage.setItem("memoire-ift-user",r.username||"");
+    adminToken=r.token; sessionStorage.setItem("memoire-ift-admin",adminToken); myRole=r.role||"admin"; sessionStorage.setItem("memoire-ift-role",myRole); applyRole(); sessionStorage.setItem("memoire-ift-user",r.username||"");
     queue=await apiFetch("/api/admin/queue");
     $("#loginPage").hidden=true; document.body.style.overflow="";
     toast("Bienvenue, "+(r.username||"")+".");
@@ -908,3 +887,72 @@ openDashboard=function(){
 
 /* N'affiche pas « Notion synchronisé » tant que Notion n'est pas configuré */
 fetch("/api/stats").then(r=>r.json()).then(s=>{NOTION.configured=Boolean(s.notion);renderSync();}).catch(()=>{});
+
+/* ===== V38 brief : conventions (etanche), bilan chiffre, journal, roles ===== */
+let myRole=sessionStorage.getItem("memoire-ift-role")||"";
+function applyRole(){
+  const admin=myRole!=="responsable";
+  document.querySelectorAll('[data-dash-view="conventions"],[data-dash-view="journal"],[data-dash-view="subs"]')
+    .forEach(b=>b.style.display=admin?"":"none");
+}
+async function renderConventions(){
+  const box=$("#conventionsView"); if(!box)return;
+  if(!API||!adminToken){box.innerHTML='<p class="queue-empty">Connectez-vous via le serveur pour le registre des conventions.</p>';return;}
+  try{
+    const list=await apiFetch("/api/admin/conventions");
+    const badge=c=>c.alerte==="expiree"?'<span class="conv-badge ko">Expirée</span>'
+      :c.alerte==="bientot"?`<span class="conv-badge warn">Expire dans ${c.joursRestants} j</span>`
+      :`<span class="conv-badge ok">Active · ${c.joursRestants} j</span>`;
+    box.innerHTML=(list.length?list.map(c=>`<div class="queue-item"><div>
+      <div class="q-title">${esc(c.communaute)} ${badge(c)}</div>
+      <div class="q-meta">${esc(c.id)} · ${esc(c.objet)}<br>Du ${esc(fmtDate(c.debut))} au ${esc(fmtDate(c.echeance))}</div></div>
+      <div class="queue-actions"><button type="button" class="reject" data-conv-del="${esc(c.id)}">Supprimer</button></div></div>`).join("")
+      :'<p class="queue-empty">Aucune convention enregistrée.</p>');
+  }catch(e){ box.innerHTML='<p class="queue-empty">Registre réservé à l\'Admin Institut.</p>'; }
+}
+async function renderBilan(){
+  const box=$("#bilanView"); if(!box)return;
+  if(!API||!adminToken){box.innerHTML='<p class="queue-empty">Connectez-vous via le serveur pour le bilan.</p>';return;}
+  try{
+    const b=await apiFetch("/api/admin/bilan");
+    const rows=o=>Object.entries(o).sort().map(([k,v])=>`<div class="queue-item"><div><div class="q-title">${esc(k)}</div><div class="q-meta">${v.evenements} événement(s) · ${Number(v.participants).toLocaleString("fr-FR")} participants</div></div></div>`).join("");
+    box.innerHTML=`<div class="dash-stats" style="margin-bottom:1rem">
+      ${[[b.communauteS||b.communautes,"Communautés recensées"],[b.membres,"Membres des communautés"],[b.evenements,"Événements historisés"],[b.participants,"Participants touchés"],[b.conventionsActives,"Conventions actives"],[b.conventionsBientotExpirees,"Conventions expirant < 90 j"]]
+        .map(([n,l])=>`<div class="dash-stat"><div><strong>${Number(n).toLocaleString("fr-FR")}</strong><small>${l}</small></div></div>`).join("")}</div>
+      <h4>Par année</h4>${rows(b.parAnnee)}<h4>Par communauté</h4>${rows(b.parCommunaute)}
+      <p style="margin-top:1rem"><button type="button" class="login-btn" id="bilanCsv" style="width:auto;padding:.7rem 1.2rem">Exporter le bilan en CSV</button></p>`;
+    $("#bilanCsv")?.addEventListener("click",()=>{
+      const lines=["communaute;evenements;participants",...Object.entries(b.parCommunaute).map(([k,v])=>`"${k}";${v.evenements};${v.participants}`)];
+      download("bilan-ift-communautes-tech.csv","﻿"+lines.join("\n"),"text/csv;charset=utf-8");
+    });
+  }catch(e){ box.innerHTML='<p class="queue-empty">Bilan indisponible.</p>'; }
+}
+async function renderJournal(){
+  const box=$("#journalView"); if(!box)return;
+  if(!API||!adminToken){box.innerHTML='<p class="queue-empty">Connectez-vous via le serveur pour le journal.</p>';return;}
+  try{
+    const list=await apiFetch("/api/admin/journal");
+    box.innerHTML=list.length?list.slice(0,100).map(e=>`<div class="queue-item"><div>
+      <div class="q-title">${esc(e.action)} <small>· ${esc(e.user)}</small></div>
+      <div class="q-meta">${esc(new Date(e.date).toLocaleString("fr-FR"))} · ${esc(e.detail||"")} · ${esc(e.ip||"")}</div></div></div>`).join("")
+      :'<p class="queue-empty">Aucune action journalisée pour le moment.</p>';
+  }catch(e){ box.innerHTML='<p class="queue-empty">Journal réservé à l\'Admin Institut.</p>'; }
+}
+document.addEventListener("click",async e=>{
+  const del=e.target.closest("[data-conv-del]");
+  if(del&&confirm("Supprimer cette convention du registre ?")){
+    try{ await apiFetch(`/api/admin/conventions/${encodeURIComponent(del.dataset.convDel)}/delete`,{method:"POST",body:"{}"}); renderConventions(); toast("Convention supprimée."); }
+    catch(ex){ toast("Suppression impossible."); }
+  }
+  const go=e.target.closest("[data-dash-view]");
+  if(go){ if(go.dataset.dashView==="conventions")renderConventions();
+    if(go.dataset.dashView==="bilan")renderBilan();
+    if(go.dataset.dashView==="journal")renderJournal(); }
+});
+$("#convForm")?.addEventListener("submit",async e=>{
+  e.preventDefault();
+  const f=new FormData(e.target);
+  try{ await apiFetch("/api/admin/conventions",{method:"POST",body:JSON.stringify(Object.fromEntries(f))});
+    e.target.reset(); renderConventions(); toast("Convention enregistrée dans le registre.");
+  }catch(ex){ toast("Enregistrement impossible : vérifiez les champs."); }
+});

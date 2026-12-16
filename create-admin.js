@@ -40,12 +40,15 @@ const fail = m => { console.error(m); process.exit(1); };
       rl.question(`Mot de passe pour "${target}" (12 caracteres minimum) : `, p => { rl.close(); r(p); }); });
     if (!pwd || pwd.length < 12) fail("Trop court (12 caracteres minimum), recommence.");
     const salt = crypto.randomBytes(16), hash = crypto.scryptSync(pwd, salt, 64);
-    const entry = { username: target, salt: salt.toString("hex"), hash: hash.toString("hex") };
+    const roleArg = (process.argv.find(a => a.startsWith("--role=")) || "").slice(7);
+    const commArg = (process.argv.find(a => a.startsWith("--communaute=")) || "").slice(13);
+    const role = roleArg === "responsable" ? "responsable" : "admin";
+    const entry = { username: target, salt: salt.toString("hex"), hash: hash.toString("hex"), role, communaute: commArg };
     let existed;
     if (store) { existed = Boolean(await store.getAdmin(target)); await store.putAdmin(entry); }
     else { const a = readFile(), i = a.findIndex(x => x.username === target); existed = i > -1;
       const e = { ...entry, createdAt: new Date().toISOString() }; if (existed) a[i] = e; else a.push(e); writeFile(a); }
-    console.log(`Compte "${target}" ${existed ? "mis a jour" : "cree"}. Connexion : lien secret + cet identifiant + ce mot de passe.`);
+    console.log(`Compte "${target}" (${role}${commArg ? ", " + commArg : ""}) ${existed ? "mis a jour" : "cree"}. Connexion : lien secret + cet identifiant + ce mot de passe.`);
   }
   if (store) await store.close();
 })().catch(e => fail("Erreur : " + e.message));

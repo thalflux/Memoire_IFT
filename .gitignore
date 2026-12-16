@@ -8,4 +8,5 @@ data/backups/
 node_modules/
 
 data/subscribers.json
-README.md
+GUIDE-ADMIN.md
+VIDEO-DEMO.md
