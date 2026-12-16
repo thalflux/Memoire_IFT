@@ -27,7 +27,7 @@ node create-admin.js --liste
 ```
 
 - **Admin Institut** : tout, y compris conventions, journal d'audit, bilan.
-- **Responsable communauté** : file de validation et archives, sans accès
+- **Responsable communauté** : depose et suit les evenements de sa communaute et consulte le bilan, sans accès
   au registre des conventions ni au journal (refus 403 côté serveur).
 - **Visiteur public** : consultation et dépôt d'événement avec
   consentement explicite.
@@ -66,3 +66,4 @@ en production, PostgreSQL est requis.
 
 Voir `GUIDE-ADMIN.md` pour l'utilisation quotidienne et `VIDEO-DEMO.md`
 pour le scénario de démonstration.
+
