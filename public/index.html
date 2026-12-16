@@ -288,7 +288,7 @@
     <h2>Espace équipe</h2>
     <p class="login-sub">Connectez-vous pour administrer les archives de l'Institut.</p>
     <form id="loginForm" novalidate>
-      <label>Identifiant<input id="loginUser" type="text" autocomplete="username" placeholder="ex. malik" required></label>
+      <label>Identifiant<input id="loginUser" type="text" autocomplete="username" placeholder="Votre identifiant" required></label>
       <label>Mot de passe<span class="login-pwd"><input id="loginPwd" type="password" autocomplete="current-password" placeholder="••••••••" required><button type="button" id="loginEye" aria-label="Afficher le mot de passe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg></button></span></label>
       <p class="login-error" id="loginError" hidden></p>
       <button type="submit" class="login-btn" id="loginBtn">Se connecter</button>
@@ -296,14 +296,6 @@
     <p class="login-foot">Accès réservé aux référents archives de l'Institut français du Togo.</p>
     <a class="login-back" href="/">← Retour au site public</a>
     
-    <section class="panel dash-view-hidden" id="bilanPanel">
-      <div class="panel-head"><h3 class="dash-h3">Bilan chiffré — impact jeunesse</h3></div>
-      <div id="bilanView"></div>
-    </section>
-    <section class="panel dash-view-hidden" id="journalPanel">
-      <div class="panel-head"><h3 class="dash-h3">Journal des actions sensibles</h3><span class="badge">Admin Institut uniquement</span></div>
-      <div id="journalView"></div>
-    </section>
 </div>
   </div>
 </div>
@@ -388,6 +380,15 @@
         <button type="submit" class="login-btn" style="width:auto">Enregistrer la convention</button>
       </form>
     </section>
+    <section class="panel dash-view-hidden" id="bilanPanel">
+      <div class="panel-head"><h3 class="dash-h3">Bilan chiffré — impact jeunesse</h3></div>
+      <div id="bilanView"></div>
+    </section>
+    <section class="panel dash-view-hidden" id="journalPanel">
+      <div class="panel-head"><h3 class="dash-h3">Journal des actions sensibles</h3><span class="badge">Admin Institut uniquement</span></div>
+      <div id="journalView"></div>
+    </section>
+
     <p class="admin-note">Accès réservé aux référents de l'Institut.</p>
   </div>
  </div>
